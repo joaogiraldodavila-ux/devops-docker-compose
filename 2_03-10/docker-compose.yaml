@@ -10,11 +10,22 @@
     environment:
       REQUEST_ORIGIN: http://localhost:5001
       REDIS_HOST: redis
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DATABASE: postgres
   redis:
     image: redis:latest
     restart: unless-stopped
     volumes:
       - redis_data:/data
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
 
 volumes:
   redis_data:
