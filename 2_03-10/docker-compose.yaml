@@ -1,10 +1,11 @@
 ﻿services:
-  backend:
-    image: joaogiraldodavila/example-backend:latest
-    ports:
-      - 8080:8080
-
   frontend:
     image: joaogiraldodavila/example-frontend:latest
     ports:
       - 5001:5001
+  backend:
+    image: joaogiraldodavila/example-backend:latest
+    ports:
+      - 8080:8080
+    environment:
+      REQUEST_ORIGIN: http://localhost:5001
