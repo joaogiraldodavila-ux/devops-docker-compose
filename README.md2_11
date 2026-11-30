@@ -1,0 +1,48 @@
+﻿# Exercise 2.11: Containerized Development Environment
+
+## Overview
+
+For this exercise, I set up a containerized local development workflow using Docker and Docker Compose for a full-stack web/API project backed by a database service, so that anyone can spin up a consistent local environment without installing database engines or conflicting runtimes directly on the host machine.
+
+## What Was Done
+
+* Service orchestration with Docker Compose: Defined a docker-compose.yaml setup grouping the application/API service and a database service on a dedicated internal Docker network so services communicate by service name.
+* Persistent storage for local development: Configured a named volume for database data so test records and schema changes persist across docker compose down and docker compose up cycles during development.
+* Environment-driven configuration: Parameterized database host, port, user, password, and database name via environment variables so local development settings stay clean and reproducible.
+* Fast iterative workflow: Used docker compose up -d, docker compose logs -f, and docker compose down to start, inspect, and tear down the development stack quickly.
+
+## Example docker-compose.yaml Setup
+
+services:
+  app:
+    build: .
+    ports:
+      - 3000:3000
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=app_dev
+      - DB_USER=dev_user
+      - DB_PASSWORD=dev_password
+    depends_on:
+      - db
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app_dev
+      - POSTGRES_USER=dev_user
+      - POSTGRES_PASSWORD=dev_password
+    volumes:
+      - pgdata_dev:/var/lib/postgresql
+
+volumes:
+  pgdata_dev:
+
+## How to Run Locally
+
+1. docker compose up -d
+2. docker compose ps
+3. docker compose logs -f
+4. docker compose down
