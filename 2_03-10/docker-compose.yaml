@@ -1,4 +1,4 @@
-﻿services:
+services:
   frontend:
     image: joaogiraldodavila/example-frontend:latest
   backend:
